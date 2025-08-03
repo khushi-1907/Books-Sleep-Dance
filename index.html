@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Trifecta of Joy: Dance, Sleep & Books</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #F5CBCB; /* Soft pink */
+            --secondary: #F5B7B1; /* Slightly darker pink */
+            --accent: #F1948A; /* Even darker pink */
+            --light: #FFFFFF; /* White */
+            --dark: #000000; /* Black */
+            --gradient: linear-gradient(135deg, #F5CBCB 0%, #F1948A 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Poppins', sans-serif;
+            background: var(--gradient);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 15px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            text-shadow: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .emoji {
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .fun-fact {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: var(--dark);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .fun-fact h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .energy-bar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .energy-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .energy-header i {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .energy-header h2 {
+            color: var(--dark);
+            font-size: 1.3rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .energy-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .energy-track {
+            flex: 1;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+
+        .energy-percentage {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--dark);
+            width: 50px;
+            text-align: right;
+        }
+
+        .energy-status {
+            font-size: 0.9rem;
+            color: var(--dark);
+            margin-top: 10px;
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .trifecta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+            background-size: 200% 100%;
+            animation: rainbow 3s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-header i {
+            font-size: 1.8rem;
+            margin-right: 15px;
+        }
+
+        .dance-icon { color: var(--primary); }
+        .sleep-icon { color: var(--secondary); }
+        .book-icon { color: var(--accent); }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .activity-area {
+            height: 150px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dancer {
+            font-size: 3.5rem;
+            animation: dance 1s infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        @keyframes dance {
+            0% { transform: rotate(-10deg) scaleY(1); }
+            100% { transform: rotate(10deg) scaleY(1.1); }
+        }
+
+        .sleeper {
+            font-size: 3.5rem;
+        }
+
+        .zzz {
+            position: absolute;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            animation: float 3s infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+
+        .bookshelf {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .book {
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .book:hover {
+            transform: translateY(-10px) rotate(5deg);
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-dance {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-sleep {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-book {
+            background: var(--accent);
+            color: var(--light);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn:disabled:hover {
+            transform: none;
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--dark);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .alert {
+            background: var(--light);
+            border: 1px solid var(--primary);
+            color: var(--dark);
+            padding: 12px 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            color: var(--dark);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .cute-hearts {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            font-size: 20px;
+            color: var(--primary);
+            position: absolute;
+            animation: float-up 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            to {
+                transform: translateY(-100vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.2rem; }
+            .card h2 { font-size: 1.3rem; }
+            .card p { font-size: 0.9rem; }
+            .btn { font-size: 0.9rem; padding: 10px 15px; }
+            .activity-area { height: 130px; }
+            .dancer, .sleeper { font-size: 3rem; }
+            .book { font-size: 2rem; }
+            .energy-header h2 { font-size: 1.1rem; }
+            .energy-percentage { font-size: 1.1rem; }
+            .energy-status { font-size: 0.8rem; }
+            .quote { font-size: 0.85rem; }
+            .alert { font-size: 0.85rem; }
+            .fun-fact { font-size: 0.9rem; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 10px; }
+            header { padding: 20px 10px; }
+            h1 { font-size: 1.8rem; }
+            .subtitle { font-size: 1rem; }
+            .card { padding: 15px; }
+            .card-header i { font-size: 1.5rem; }
+            .card h2 { font-size: 1.2rem; }
+            .activity-area { height: 120px; }
+            .dancer, .sleeper { font-size: 2.5rem; }
+            .book { font-size: 1.8rem; }
+            .btn { font-size: 0.85rem; padding: 8px 12px; }
+            .energy-bar { padding: 12px; }
+            .fun-fact { padding: 12px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The Trifecta of Joy</h1>
+            <p class="subtitle">Dance • Sleep • Books</p>
+            <p><span class="emoji">💃💤📚</span></p>
+        </header>
+        
+        <div class="fun-fact">
+            <h3><i class="fas fa-heart"></i> Did You Know?</h3>
+            <p id="funFactText">Dancing for 30 minutes can burn between 150-300 calories! That's like eating a whole cupcake!</p>
+        </div>
+        
+        <div class="energy-bar">
+            <div class="energy-header">
+                <i class="fas fa-heart"></i>
+                <h2>Cuteness Energy Level</h2>
+            </div>
+            <div class="energy-container">
+                <div class="energy-track">
+                    <div class="energy-fill" id="energyFill"></div>
+                </div>
+                <div class="energy-percentage" id="energyPercentage">80%</div>
+                <div id="energyIcon">
+                    <i class="fas fa-smile-beam" style="color: var(--primary); font-size: 1.8rem;"></i>
+                </div>
+            </div>
+            <div class="energy-status" id="energyStatus">You're full of cuteness energy! Dance away!</div>
+        </div>
+        
+        <div id="messageArea"></div>
+        
+        <div class="trifecta">
+            <!-- Dance Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-music dance-icon"></i>
+                    <h2>Dance Zone</h2>
+                </div>
+                <p>Where awkward moves become legendary stories!</p>
+                
+                <div class="activity-area" id="danceFloor">
+                    <div class="dancer hidden" id="dancer">💃</div>
+                </div>
+                
+                <button class="btn btn-dance" id="danceBtn">
+                    <i class="fas fa-music"></i>
+                    Start Dance Party!
+                </button>
+                
+                <div class="alert hidden" id="danceAlert">
+                    <i class="fas fa-battery-empty"></i>
+                    <span>Your cuteness energy is too low! You need sleep before you can dance again.</span>
+                </div>
+                
+                <div class="quote">
+                    "Dance like you're trying to summon a unicorn."<br>
+                    - Cute Dance Proverb
+                </div>
+            </div>
+            
+            <!-- Sleep Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-bed sleep-icon"></i>
+                    <h2>Sleep Sanctuary</h2>
+                </div>
+                <p>Where dreams are made of cotton candy!</p>
+                
+                <div class="activity-area" id="sleepArea">
+                    <div class="sleeper hidden" id="sleeper">😴</div>
+                </div>
+                
+                <button class="btn btn-sleep" id="sleepBtn">
+                    <i class="fas fa-bed"></i>
+                    Recharge Cuteness
+                </button>
+                
+                <div class="quote">
+                    "I'm not lazy, I'm in cuteness-saving mode."<br>
+                    - Every Nap Enthusiast Ever
+                </div>
+            </div>
+            
+            <!-- Books Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-book book-icon"></i>
+                    <h2>Book Nook</h2>
+                </div>
+                <p>Where adventures happen between sparkly pages!</p>
+                
+                <div class="activity-area">
+                    <div class="bookshelf" id="bookshelf">
+                        <div class="book" data-book="1">📕</div>
+                        <div class="book" data-book="2">📗</div>
+                        <div class="book" data-book="3">📘</div>
+                        <div class="book" data-book="4">📙</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-book" id="bookBtn">
+                    <i class="fas fa-book-open"></i>
+                    Get Cute Book Rec
+                </button>
+                
+                <div class="quote">
+                    "I have enough books to build a cute fort. It's called a library."<br>
+                    - Literally Every Reader
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Remember: Life's too short for boring dance moves, bad sleep, or unfinished books! 🎉</p>
+            <p>Made with ❤️ from Ruchi</p>
+        </footer>
+    </div>
+
+    <script>
+        // State management
+        let energy = 80;
+        let isDancing = false;
+        let isSleeping = false;
+        let messageTimeout;
+        let funFactInterval;
+
+        // DOM elements
+        const energyFill = document.getElementById('energyFill');
+        const energyPercentage = document.getElementById('energyPercentage');
+        const energyIcon = document.getElementById('energyIcon');
+        const energyStatus = document.getElementById('energyStatus');
+        const messageArea = document.getElementById('messageArea');
+        const danceBtn = document.getElementById('danceBtn');
+        const dancer = document.getElementById('dancer');
+        const danceFloor = document.getElementById('danceFloor');
+        const danceAlert = document.getElementById('danceAlert');
+        const sleepBtn = document.getElementById('sleepBtn');
+        const sleeper = document.getElementById('sleeper');
+        const sleepArea = document.getElementById('sleepArea');
+        const bookBtn = document.getElementById('bookBtn');
+        const books = document.querySelectorAll('.book');
+        const funFactText = document.getElementById('funFactText');
+
+        // Fun facts
+        const funFacts = [
+            "Dancing for 30 minutes can burn between 150-300 calories! That's like eating a whole cupcake!",
+            "The average person spends about 26 years sleeping in their lifetime. That's a lot of dreams!",
+            "The world's largest book weighs over 1,400 kg and is titled 'This the Prophet Mohamed'.",
+            "Dancing improves brain function and boosts memory. It's like exercise for your brain!",
+            "The record for the longest time without sleep is 11 days. Don't try this at home!",
+            "The most expensive book ever sold was 'Codex Leicester' by Leonardo da Vinci for $30.8 million.",
+            "The world record for longest dance marathon is 124 hours. That's over 5 days of continuous dancing!",
+            "Humans are the only mammals that willingly delay sleep. Blame Netflix!",
+            "The smallest book in the world measures just 0.9 x 0.9 mm. You'd need a microscope to read it!",
+            "Dancing can reduce stress and improve your mood. It's basically therapy that's fun!"
+        ];
+
+        // Update energy display
+        function updateEnergyDisplay() {
+            energyFill.style.width = `${energy}%`;
+            energyPercentage.textContent = `${energy}%`;
+            
+            // Update energy icon and status
+            let iconHTML, statusText;
+            if (energy > 70) {
+                iconHTML = '<i class="fas fa-smile-beam" style="color: var(--primary); font-size: 1.8rem;"></i>';
+                statusText = "You're full of cuteness energy! Dance away!";
+            } else if (energy > 40) {
+                iconHTML = '<i class="fas fa-smile" style="color: var(--secondary); font-size: 1.8rem;"></i>';
+                statusText = "Cuteness energy is getting low... consider a nap";
+            } else {
+                iconHTML = '<i class="fas fa-frown" style="color: var(--accent); font-size: 1.8rem;"></i>';
+                statusText = "Critical cuteness levels! You need sleep!";
+            }
+            
+            energyIcon.innerHTML = iconHTML;
+            energyStatus.textContent = statusText;
+            
+            // Update dance button state
+            if (energy < 20) {
+                danceBtn.disabled = true;
+                danceBtn.innerHTML = '<i class="fas fa-battery-empty"></i> Too Tired to Dance';
+                danceAlert.classList.remove('hidden');
+            } else {
+                danceBtn.disabled = false;
+                danceBtn.innerHTML = '<i class="fas fa-music"></i> Start Dance Party!';
+                danceAlert.classList.add('hidden');
+            }
+            
+            // Update sleep button state
+            if (energy >= 100) {
+                sleepBtn.disabled = true;
+                sleepBtn.innerHTML = '<i class="fas fa-check-circle"></i> Fully Recharged';
+            } else {
+                sleepBtn.disabled = false;
+                sleepBtn.innerHTML = '<i class="fas fa-bed"></i> Recharge Cuteness';
+            }
+        }
+
+        // Show message
+        function showMessage(text) {
+            clearTimeout(messageTimeout);
+            messageArea.innerHTML = `<div class="message">${text}</div>`;
+            
+            messageTimeout = setTimeout(() => {
+                messageArea.innerHTML = '';
+            }, 3000);
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#F5CBCB', '#F5B7B1', '#F1948A', '#FFFFFF', '#FFC0CB', '#FFB6C1'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = Math.random() * 10 + 5 + 'px';
+                    confetti.style.opacity = Math.random();
+                    confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // Create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'cute-hearts';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.bottom = '0';
+                    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 300);
+            }
+        }
+
+        // Rotate fun facts
+        function rotateFunFacts() {
+            let currentIndex = 0;
+            funFactInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % funFacts.length;
+                funFactText.textContent = funFacts[currentIndex];
+            }, 10000);
+        }
+
+        // Dance functionality
+        danceBtn.addEventListener('click', () => {
+            if (energy < 20) {
+                const messages = [
+                    "Your legs have gone on strike! They demand sleep immediately.",
+                    "Your dance moves are currently powered by pure exhaustion. Not recommended.",
+                    "Warning: Dancing at this energy level may cause spontaneous napping.",
+                    "Your body is staging a protest. Sleep negotiations have begun.",
+                    "Even your shadow is too tired to dance with you right now.",
+                    "Your dancing shoes have filed a complaint. Too tired!",
+                    "Your dance energy is currently at 'couch potato' level.",
+                    "Your dance moves are so weak, even the walls are yawning."
+                ];
+                showMessage(messages[Math.floor(Math.random() * messages.length)]);
+                return;
+            }
+            
+            if (isDancing) return;
+            
+            isDancing = true;
+            dancer.classList.remove('hidden');
+            energy = Math.max(0, energy - 20);
+            updateEnergyDisplay();
+            
+            // Add musical notes
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const note = document.createElement('div');
+                    note.className = 'zzz';
+                    note.textContent = '♪';
+                    note.style.left = Math.random() * 90 + '%';
+                    note.style.animationDelay = Math.random() * 2 + 's';
+                    danceFloor.appendChild(note);
+                    
+                    setTimeout(() => note.remove(), 3000);
+                }, i * 300);
+            }
+            
+            setTimeout(() => {
+                dancer.classList.add('hidden');
+                isDancing = false;
+                
+                // Show funny dance message
+                const danceMessages = [
+                    "You've got moves like Jagger... if Jagger had two left feet!",
+                    "Your dance floor skills are legendary... in your own mind!",
+                    "You danced like nobody's watching... and thank goodness for that!",
+                    "Your dance moves are so unique, they should be in a museum!",
+                    "You've invented a new dance: The 'Awkward Turtle Shuffle'!"
+                ];
+                showMessage(danceMessages[Math.floor(Math.random() * danceMessages.length)]);
+                createConfetti();
+            }, 3000);
+        });
+
+        // Sleep functionality
+        sleepBtn.addEventListener('click', () => {
+            if (energy >= 100 || isSleeping) return;
+            
+            isSleeping = true;
+            sleeper.classList.remove('hidden');
+            showMessage("Recharging cuteness batteries...");
+            
+            // Add ZZZs
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const zzz = document.createElement('div');
+                    zzz.className = 'zzz';
+                    zzz.textContent = '💤';
+                    zzz.style.left = Math.random() * 90 + '%';
+                    zzz.style.animationDelay = Math.random() * 2 + 's';
+                    sleepArea.appendChild(zzz);
+                    
+                    setTimeout(() => zzz.remove(), 3000);
+                }, i * 200);
+            }
+            
+            setTimeout(() => {
+                energy = Math.min(100, energy + 30);
+                updateEnergyDisplay();
+                sleeper.classList.add('hidden');
+                isSleeping = false;
+                showMessage("Fully recharged! Ready to dance with cuteness!");
+                createHearts();
+            }, 3000);
+        });
+
+        // Books functionality
+        const bookTitles = [
+            "How to Dance Like No One's Judging (They Totally Are)",
+            "1001 Positions to Sleep In (And 3 That Are Comfortable)",
+            "The Book Thief's Guide to Borrowing Without Returning",
+            "Dancing With Myself: A Solo Party Guide",
+            "Sleep: The Art of Doing Nothing Productively",
+            "Books: The Original Streaming Service",
+            "The Midnight Dancer's Survival Kit",
+            "Napping for Beginners: Advanced Procrastination",
+            "How to Read 50 Books a Year (And Remember 3 of Them)",
+            "The Sleepwalker's Ballroom"
+        ];
+
+        books.forEach(book => {
+            book.addEventListener('click', () => {
+                // Animate book
+                book.style.transform = 'translateY(-20px) rotate(15deg)';
+                book.style.filter = 'drop-shadow(0 0 8px rgba(245,203,203,0.8))';
+                
+                setTimeout(() => {
+                    book.style.transform = '';
+                    book.style.filter = '';
+                }, 300);
+                
+                // Show recommendation
+                const randomTitle = bookTitles[Math.floor(Math.random() * bookTitles.length)];
+                showMessage(`Recommended: "${randomTitle}"`);
+                createConfetti();
+            });
+        });
+
+        bookBtn.addEventListener('click', () => {
+            const messages = [
+                "Reading a book... (and maybe falling asleep after 3 pages)",
+                "Just one more chapter... said no reader ever",
+                "Entering a fictional world... please leave a message after the beep",
+                "Reading: The original virtual reality experience",
+                "Book open, mind wandering, coffee cold"
+            ];
+            showMessage(messages[Math.floor(Math.random() * messages.length)]);
+            createHearts();
+        });
+
+        // Initialize
+        updateEnergyDisplay();
+        rotateFunFacts();
+        
+        // Create initial hearts
+        setTimeout(() => {
+            createHearts();
+        }, 1000);
+    </script>
+</body>
+</html>
